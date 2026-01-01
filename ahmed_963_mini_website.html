@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed963 - Mini Website</title>
+
+  <script defer>
+    function openPage2() {
+      localStorage.setItem('currentPage', 'page2');
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'block';
+      // Animiertes Intro statt statischem "Galerie" Text
+      const page2Title = document.getElementById('page2Title');
+      page2Title.innerText = 'Willkommen in unserer Galerie!';
+      page2Title.style.opacity = 0;
+      setTimeout(() => { page2Title.style.transition = 'opacity 1s'; page2Title.style.opacity = 1; }, 100);
+    }
+
+    function backHome() {
+      localStorage.setItem('currentPage', 'page1');
+      document.getElementById('page2').style.display = 'none';
+      document.getElementById('page1').style.display = 'block';
+    }
+
+    const text = {
+      de: {
+        title: 'Willkommen bei Ahmed963',
+        desc: 'Das ist meine Mini-Website. Schön, dass du da bist!',
+        extra: 'Wir haben iOS Cheats für iPhone und iPad ohne Jailbreak. Zum Kaufen kontaktiere uns auf Telegram.'
+      },
+      en: {
+        title: 'Welcome to Ahmed963',
+        desc: 'This is my mini website. Glad you are here!',
+        extra: 'We have iOS cheats for iPhone and iPad without jailbreak. To buy, contact us on Telegram.'
+      },
+      ar: {
+        title: 'أهلاً بكم في Ahmed963',
+        desc: 'هذا موقعي الصغير، سعيد بزيارتكم',
+        extra: 'لدينا أدوات iOS للآيفون والآيباد بدون جيلبريك. للشراء تواصل معنا عبر تيليجرام.'
+      }
+    };
+
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      updateLang();
+    }
+
+    function updateLang() {
+      const savedLang = localStorage.getItem('lang') || 'en';
+      document.getElementById('title').innerHTML = text[savedLang].title.replace('Ahmed963', '<span style="background: linear-gradient(90deg, #ff5f6d, #ffc371); -webkit-background-clip: text; color: transparent;">Ahmed963</span>');
+      document.getElementById('desc').innerText = text[savedLang].desc;
+      document.getElementById('extra').innerText = text[savedLang].extra;
+      document.body.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+    }
+
+    window.addEventListener('load', () => {
+      updateLang();
+      const savedPage = localStorage.getItem('currentPage');
+      if (savedPage === 'page2') {
+        openPage2();
+      }
+    });
+  </script>
+
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; overflow: hidden; }
+    .card { background: rgba(0,0,0,0.45); padding: 40px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); max-width: 420px; position: relative; z-index: 1; }
+    h1 { margin-bottom: 10px; font-size: 2.4rem; font-weight: bold; animation: fadeIn 1s ease-in-out; }
+    p { opacity: 0.9; margin-bottom: 20px; font-size: 1rem; animation: fadeIn 1.2s ease-in-out; }
+
+    .links { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+    .links a { text-decoration: none; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: bold; transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s; }
+    .links a:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); opacity: 0.9; }
+
+    .telegram { background: linear-gradient(135deg, #0088cc, #00aaff); }
+    .instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .tiktok { background: linear-gradient(135deg, #25f4ee, #fe2c55); color: #000; }
+
+    footer { margin-top: 20px; font-size: 0.9rem; opacity: 0.7; }
+    .page2 { display: none; }
+    .btn-page2 { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 10px; background: linear-gradient(135deg, #00ffcc, #00cc99); color: #000; font-weight: bold; cursor: pointer; border: none; transition: 0.3s; }
+    .btn-page2:hover { opacity: 0.85; transform: scale(1.05); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .gallery img, .gallery video { width: 100%; border-radius: 10px; box-shadow: 0 6px 15px rgba(0,0,0,0.4); transition: transform 0.3s; }
+    .gallery img:hover, .gallery video:hover { transform: scale(1.05); }
+
+    .lang-switch { position: absolute; top: 15px; right: 15px; z-index: 2; }
+    .lang-dropdown { position: relative; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    .lang-menu { display: none; position: absolute; top: 45px; right: 0; background: rgba(0,0,0,0.85); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .lang-menu div { padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+    .lang-menu div:hover { background: rgba(255,255,255,0.15); }
+
+    @keyframes fadeIn { from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);} }
+
+    #particles-js { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 0; }
+  </style>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <div class="lang-switch">
+    <div class="lang-dropdown" onclick="this.classList.toggle('open')">
+      🌐 Language
+      <div class="lang-menu">
+        <div onclick="setLang('de')">Deutsch</div>
+        <div onclick="setLang('en')">English</div>
+        <div onclick="setLang('ar')">العربية</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="page1">
+    <h1 id="title">Welcome to Ahmed963</h1>
+    <p id="desc">This is my mini website. Glad you are here!</p>
+    <p id="extra">We have iOS cheats for iPhone and iPad without jailbreak.<br>To buy, contact us on Telegram.</p>
+
+    <div class="links">
+      <a class="telegram" href="https://t.me/yourusername" target="_blank">Telegram</a>
+      <a class="instagram" href="https://www.instagram.com/yourusername" target="_blank">Instagram</a>
+      <a class="tiktok" href="https://www.tiktok.com/@yourusername" target="_blank">TikTok</a>
+    </div>
+
+    <button class="btn-page2" onclick="openPage2()">➡ Seite 2</button>
+    <footer>© 2026 Ahmed963</footer>
+  </div>
+
+  <div class="card page2" id="page2">
+    <h1 id="page2Title">Galerie</h1>
+    <p>Bilder & Videos (nur ansehen)</p>
+
+    <div class="gallery">
+      <img src="images/bild1.jpg" alt="Bild 1" />
+      <img src="images/bild2.jpg" alt="Bild 2" />
+      <video src="videos/video1.mp4" controls></video>
+    </div>
+
+    <button class="btn-page2" onclick="backHome()">⬅ Zurück</button>
+    <footer>© 2026 Ahmed963</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    const dropdown = document.querySelector('.lang-dropdown');
+    const menu = document.querySelector('.lang-menu');
+    dropdown.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+    document.addEventListener('click', () => { menu.style.display = 'none'; });
+
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 50, density: { enable: true, value_area: 800 } },
+        color: { value: '#ffffff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: '#fff', opacity: 0.2, width: 1 },
+        move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, out_mode: 'out' }
+      },
+      interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } }, modes: { repulse: { distance: 100 }, push: { particles_nb: 4 } } },
+      retina_detect: true
+    });
+  </script>
+
+</body>
+</html>
